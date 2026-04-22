@@ -1,0 +1,200 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+} from 'react-native';
+
+const INTEGRANTES = [
+  { nome: 'Guilherme Mercante Tagliari', ra: 'RA: 1134870' },
+  { nome: 'Nome Completo do Integrante 2', ra: 'RA: 000002' },
+  { nome: 'Nome Completo do Integrante 3', ra: 'RA: 000003' },
+];
+
+function CartaoIntegrante({ integrante, indice }) {
+  return (
+    <View style={estilos.cartaoIntegrante}>
+      <View style={estilos.avatarContainer}>
+        <Text style={estilos.avatarTexto}>{indice + 1}</Text>
+      </View>
+      <View style={estilos.infoIntegrante}>
+        <Text style={estilos.nomeIntegrante}>{integrante.nome}</Text>
+        <Text style={estilos.raIntegrante}>{integrante.ra}</Text>
+      </View>
+    </View>
+  );
+}
+
+export default function GrupoScreen() {
+  return (
+    <ScrollView style={estilos.container} showsVerticalScrollIndicator={false}>
+      <View style={estilos.cabecalho}>
+        <Text style={estilos.tituloCabecalho}>Sobre o Grupo</Text>
+        <Text style={estilos.subtituloCabecalho}>EletroHub — Projeto de Faculdade</Text>
+      </View>
+
+      <View style={estilos.secao}>
+        <Text style={estilos.tituloSecao}>Sobre o Projeto</Text>
+        <Text style={estilos.textoDescricao}>
+          O EletroHub é um aplicativo mobile desenvolvido como projeto acadêmico,
+          utilizando React Native com Expo. O aplicativo consome a API pública
+          Fake Store API para exibir produtos, permitir login de usuários e
+          navegar entre categorias de produtos de forma intuitiva.
+        </Text>
+      </View>
+
+      <View style={estilos.secao}>
+        <Text style={estilos.tituloSecao}>Tecnologias Utilizadas</Text>
+        <View style={estilos.containerTecnologias}>
+          {['React Native', 'Expo', 'React Navigation', 'Axios', 'AsyncStorage'].map((tech) => (
+            <View key={tech} style={estilos.badgeTech}>
+              <Text style={estilos.textoBadgeTech}>{tech}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={estilos.secao}>
+        <Text style={estilos.tituloSecao}>Integrantes do Grupo</Text>
+        <Text style={estilos.textoDescricao}>
+          Este projeto foi desenvolvido pelos seguintes integrantes:
+        </Text>
+        {INTEGRANTES.map((integrante, indice) => (
+          <CartaoIntegrante key={indice} integrante={integrante} indice={indice} />
+        ))}
+      </View>
+
+      <View style={estilos.secao}>
+        <Text style={estilos.tituloSecao}>Disciplina</Text>
+        <Text style={estilos.textoDescricao}>
+          Disciplina: PROJETO, DESIGN E ENGENHARIA DE PROCESSOS{'\n'}
+          Professor: Augusto Ortolan{'\n'}
+          Curso: Ciências da Computação
+        </Text>
+      </View>
+
+      <View style={estilos.rodape}>
+        <Text style={estilos.textoRodape}>EletroHub — Todos os direitos reservados</Text>
+        <Text style={estilos.textoVersao}>Versão 1.0.0</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const estilos = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  cabecalho: {
+    backgroundColor: '#1a73e8',
+    alignItems: 'center',
+    paddingVertical: 32,
+    paddingHorizontal: 20,
+  },
+  tituloCabecalho: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#ffffff',
+    marginBottom: 4,
+  },
+  subtituloCabecalho: {
+    fontSize: 14,
+    color: '#c2d9ff',
+    fontWeight: '500',
+  },
+  secao: {
+    backgroundColor: '#ffffff',
+    margin: 16,
+    marginBottom: 0,
+    borderRadius: 16,
+    padding: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  tituloSecao: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#333333',
+    marginBottom: 12,
+  },
+  textoDescricao: {
+    fontSize: 14,
+    color: '#555555',
+    lineHeight: 22,
+  },
+  containerTecnologias: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  badgeTech: {
+    backgroundColor: '#e8f0fe',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#1a73e8',
+  },
+  textoBadgeTech: {
+    color: '#1a73e8',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  cartaoIntegrante: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f8f9ff',
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 10,
+    borderWidth: 1,
+    borderColor: '#e0e7ff',
+  },
+  avatarContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#1a73e8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 14,
+  },
+  avatarTexto: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  infoIntegrante: {
+    flex: 1,
+  },
+  nomeIntegrante: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#333333',
+    marginBottom: 3,
+  },
+  raIntegrante: {
+    fontSize: 13,
+    color: '#666666',
+    fontWeight: '500',
+  },
+  rodape: {
+    alignItems: 'center',
+    paddingVertical: 24,
+    marginTop: 8,
+  },
+  textoRodape: {
+    fontSize: 13,
+    color: '#999999',
+    marginBottom: 4,
+  },
+  textoVersao: {
+    fontSize: 12,
+    color: '#bbbbbb',
+  },
+});
